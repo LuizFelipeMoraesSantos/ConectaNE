@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-ConectaneApplication<conectane>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.senac.conectane.ConectaneApplication",
+            "projectName": "conectane",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
