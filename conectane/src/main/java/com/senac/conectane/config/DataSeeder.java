@@ -5,6 +5,8 @@ import com.senac.conectane.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
+import java.math.BigDecimal;
+import java.util.List;
 
 @Component
 @RequiredArgsConstructor
@@ -16,25 +18,56 @@ public class DataSeeder implements CommandLineRunner {
     public void run(String... args) {
         if (usuarioRepository.count() == 0) {
             usuarioRepository.save(Usuario.builder()
-                    .nome("Ana Silva")
-                    .email("ana@conectane.com")
-                    .senha("123456")
-                    .role("EMPREENDEDOR")
+                    .nome("Marina Lima")
+                    .email("marina@invest.com")
+                    .senha("12345678")
+                    .role("INVESTIDOR")
+                    .nomeEntidade("Maré Capital")
+                    .subtitulo("Marina Lima, sócia")
                     .cidade("Recife")
                     .estado("PE")
-                    .bio("Fundadora de startup de educação digital no Nordeste.")
-                    .tags("EdTech,Inovação,Recife")
+                    .descricao("Invisto em negócios de impacto no Nordeste, com foco em crédito e inclusão financeira.")
+                    .foto("https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150")
+                    .setores(List.of("Fintech", "AgTech"))
+                    .estagios(List.of("Pré-seed", "Seed"))
+                    .ticketMin(new BigDecimal("300000"))
+                    .ticketMax(new BigDecimal("2000000"))
+                    .percentualPerfil(80)
                     .build());
 
             usuarioRepository.save(Usuario.builder()
-                    .nome("Carlos Mendes")
-                    .email("carlos@conectane.com")
-                    .senha("123456")
+                    .nome("Ana Beatriz")
+                    .email("ana@sertaobio.com")
+                    .senha("12345678")
+                    .role("STARTUP")
+                    .nomeEntidade("Sertão Bio")
+                    .subtitulo("Ana Beatriz, fundadora")
+                    .cidade("Recife")
+                    .estado("PE")
+                    .descricao("Insumos biológicos para a agricultura semiárida, reduzindo em 32% o custo de fertilização.")
+                    .foto("https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150")
+                    .setores(List.of("AgTech"))
+                    .estagios(List.of("Série A"))
+                    .valorBuscado(new BigDecimal("5000000"))
+                    .site("https://sertaobio.example")
+                    .percentualPerfil(95)
+                    .build());
+
+            usuarioRepository.save(Usuario.builder()
+                    .nome("Paula Siqueira")
+                    .email("paula@mentoria.com")
+                    .senha("12345678")
                     .role("MENTOR")
-                    .cidade("Fortaleza")
-                    .estado("CE")
-                    .bio("Mentor de tecnologia e produto para startups em estágio inicial.")
-                    .tags("Mentoria,Produto,Java")
+                    .nomeEntidade("Paula Siqueira")
+                    .subtitulo("Mentora, ex-CFO de scale-up")
+                    .cidade("Recife")
+                    .estado("PE")
+                    .descricao("Ajuda fundadores a preparar a primeira rodada, desde o modelo financeiro até a conversa com investidores.")
+                    .setores(List.of("Fintech", "Logística"))
+                    .estagios(List.of("Pré-seed", "Seed"))
+                    .especialidades(List.of("Captação de investimento", "Finanças", "Valuation"))
+                    .disponibilidade("Até 4 horas por mês")
+                    .percentualPerfil(90)
                     .build());
         }
     }

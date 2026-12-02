@@ -13,4 +13,6 @@ public interface MensagemRepository extends JpaRepository<Mensagem, Long> {
         ORDER BY m.enviadaEm ASC
     """)
     List<Mensagem> buscarConversa(Long u1, Long u2);
+
+    long countByDestinatarioIdAndLidaFalse(Long destinatarioId);
 }

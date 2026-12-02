@@ -22,7 +22,7 @@ public class Mensagem {
     private Usuario destinatario;
 
     @Column(nullable = false, length = 2000)
-    private String conteudo;
+    private String texto;
 
     @Builder.Default
     private boolean lida = false;

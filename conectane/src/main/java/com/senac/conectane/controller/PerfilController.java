@@ -32,12 +32,22 @@ public class PerfilController {
     @PutMapping("/{id}")
     public ResponseEntity<Usuario> atualizar(@PathVariable Long id, @RequestBody Usuario dados) {
         return usuarioRepository.findById(id).map(u -> {
-            u.setNome(dados.getNome());
-            u.setBio(dados.getBio());
+            if (dados.getNome() != null) u.setNome(dados.getNome());
+            u.setNomeEntidade(dados.getNomeEntidade());
+            u.setSubtitulo(dados.getSubtitulo());
             u.setCidade(dados.getCidade());
             u.setEstado(dados.getEstado());
-            u.setTags(dados.getTags());
-            u.setFotoUrl(dados.getFotoUrl());
+            u.setDescricao(dados.getDescricao());
+            u.setFoto(dados.getFoto());
+            if (dados.getSetores() != null) u.setSetores(dados.getSetores());
+            if (dados.getEstagios() != null) u.setEstagios(dados.getEstagios());
+            u.setValorBuscado(dados.getValorBuscado());
+            u.setSite(dados.getSite());
+            u.setTicketMin(dados.getTicketMin());
+            u.setTicketMax(dados.getTicketMax());
+            if (dados.getEspecialidades() != null) u.setEspecialidades(dados.getEspecialidades());
+            u.setDisponibilidade(dados.getDisponibilidade());
+            if (dados.getPercentualPerfil() != null) u.setPercentualPerfil(dados.getPercentualPerfil());
             return ResponseEntity.ok(usuarioRepository.save(u));
         }).orElse(ResponseEntity.notFound().build());
     }

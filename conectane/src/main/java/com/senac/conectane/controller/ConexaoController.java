@@ -1,7 +1,10 @@
 package com.senac.conectane.controller;
 
-import com.senac.conectane.model.*;
-import com.senac.conectane.repository.*;
+import com.senac.conectane.model.Conexao;
+import com.senac.conectane.model.StatusConexao;
+import com.senac.conectane.model.Usuario;
+import com.senac.conectane.repository.ConexaoRepository;
+import com.senac.conectane.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,13 +25,18 @@ public class ConexaoController {
     }
 
     @PostMapping
-    public ResponseEntity<Conexao> solicitar(@RequestBody Map<String, Long> body) {
-        Usuario solicitante = usuarioRepository.findById(body.get("solicitanteId")).orElseThrow();
-        Usuario destinatario = usuarioRepository.findById(body.get("destinatarioId")).orElseThrow();
+    public ResponseEntity<Conexao> solicitar(@RequestBody Map<String, Object> body) {
+        Long solicitanteId = Long.valueOf(body.get("solicitanteId").toString());
+        Long destinatarioId = Long.valueOf(body.get("destinatarioId").toString());
+        String mensagem = body.get("mensagem") != null ? body.get("mensagem").toString() : null;
+
+        Usuario solicitante = usuarioRepository.findById(solicitanteId).orElseThrow();
+        Usuario destinatario = usuarioRepository.findById(destinatarioId).orElseThrow();
 
         Conexao conexao = Conexao.builder()
                 .solicitante(solicitante)
                 .destinatario(destinatario)
+                .mensagem(mensagem)
                 .status(StatusConexao.PENDENTE)
                 .build();
 

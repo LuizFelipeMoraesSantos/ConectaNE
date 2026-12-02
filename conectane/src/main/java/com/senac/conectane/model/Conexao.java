@@ -21,6 +21,9 @@ public class Conexao {
     @JoinColumn(name = "destinatario_id")
     private Usuario destinatario;
 
+    @Column(length = 500)
+    private String mensagem;
+
     @Enumerated(EnumType.STRING)
     @Builder.Default
     private StatusConexao status = StatusConexao.PENDENTE;

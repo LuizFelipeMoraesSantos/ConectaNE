@@ -2,7 +2,10 @@ package com.senac.conectane.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "usuarios")
@@ -23,16 +26,50 @@ public class Usuario {
     private String senha;
 
     @Column(nullable = false)
-    private String role; // Ex: "EMPREENDEDOR", "MENTOR", "INVESTIDOR"
+    private String role; // STARTUP, INVESTIDOR ou MENTOR
 
+    private String nomeEntidade;
+    private String subtitulo;
     private String cidade;
     private String estado;
 
     @Column(length = 1000)
-    private String bio;
+    private String descricao;
 
-    private String tags; // Separadas por vírgula. Ex: "Java,Inovação,Recife"
-    private String fotoUrl;
+    @Column(length = 500)
+    private String foto;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "usuario_setores", joinColumns = @JoinColumn(name = "usuario_id"))
+    @Column(name = "setor")
+    @Builder.Default
+    private List<String> setores = new ArrayList<>();
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "usuario_estagios", joinColumns = @JoinColumn(name = "usuario_id"))
+    @Column(name = "estagio")
+    @Builder.Default
+    private List<String> estagios = new ArrayList<>();
+
+    // STARTUP
+    private BigDecimal valorBuscado;
+    private String site;
+
+    // INVESTIDOR
+    private BigDecimal ticketMin;
+    private BigDecimal ticketMax;
+
+    // MENTOR
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "usuario_especialidades", joinColumns = @JoinColumn(name = "usuario_id"))
+    @Column(name = "especialidade")
+    @Builder.Default
+    private List<String> especialidades = new ArrayList<>();
+
+    private String disponibilidade;
+
+    @Builder.Default
+    private Integer percentualPerfil = 0;
 
     @Builder.Default
     private LocalDateTime criadoEm = LocalDateTime.now();
