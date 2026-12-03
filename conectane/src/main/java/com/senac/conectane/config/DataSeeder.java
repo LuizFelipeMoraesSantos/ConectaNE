@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import java.util.List;
 
 @Component
@@ -13,14 +14,27 @@ import java.util.List;
 public class DataSeeder implements CommandLineRunner {
 
     private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public void run(String... args) {
+
+        for (Usuario usuario : usuarioRepository.findAll()) {
+            String senha = usuario.getSenha();
+
+            if (senha != null &&
+                !senha.matches("\\$2[aby]\\$\\d{2}\\$[./A-Za-z0-9]{53}")) {
+
+                usuario.setSenha(passwordEncoder.encode(senha));
+                usuarioRepository.save(usuario);
+            }
+        }
+
         if (usuarioRepository.count() == 0) {
             usuarioRepository.save(Usuario.builder()
                     .nome("Marina Lima")
                     .email("marina@invest.com")
-                    .senha("12345678")
+                    .senha(passwordEncoder.encode("12345678"))
                     .role("INVESTIDOR")
                     .nomeEntidade("Maré Capital")
                     .subtitulo("Marina Lima, sócia")
@@ -38,7 +52,7 @@ public class DataSeeder implements CommandLineRunner {
             usuarioRepository.save(Usuario.builder()
                     .nome("Ana Beatriz")
                     .email("ana@sertaobio.com")
-                    .senha("12345678")
+                    .senha(passwordEncoder.encode("12345678"))
                     .role("STARTUP")
                     .nomeEntidade("Sertão Bio")
                     .subtitulo("Ana Beatriz, fundadora")
@@ -56,7 +70,7 @@ public class DataSeeder implements CommandLineRunner {
             usuarioRepository.save(Usuario.builder()
                     .nome("Paula Siqueira")
                     .email("paula@mentoria.com")
-                    .senha("12345678")
+                    .senha(passwordEncoder.encode("12345678"))
                     .role("MENTOR")
                     .nomeEntidade("Paula Siqueira")
                     .subtitulo("Mentora, ex-CFO de scale-up")
